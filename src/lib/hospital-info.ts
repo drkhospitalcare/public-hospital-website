@@ -61,12 +61,12 @@ export const HOSPITAL_INFO = {
     label: "Hospital Helpline",
   },
   
-  // WhatsApp Contact (Verified hospital contact number)
+  // WhatsApp Contact (Official DRK Hospitals WhatsApp Business number)
   whatsapp: {
-    number: "+91 6380517153",
-    raw: "916380517153",
+    number: "+91 8248257296",
+    raw: "918248257296",
     message: "Hello DRK Hospitals, I would like to enquire about consultation in Tiruttani.",
-    url: "https://wa.me/916380517153?text=Hello%20DRK%20Hospitals%2C%20I%20would%20like%20to%20enquire%20about%20consultation%20in%20Tiruttani.",
+    url: "https://wa.me/918248257296?text=Hello%20DRK%20Hospitals%2C%20I%20would%20like%20to%20enquire%20about%20consultation%20in%20Tiruttani.",
   },
   
   // Email
@@ -113,4 +113,36 @@ export const HOSPITAL_INFO = {
     },
   ],
 };
+
+export const hospitalContact = {
+  phone: "+916380517153",
+  phoneDisplay: "+91 63805 17153",
+  whatsapp: "+918248257296",
+  whatsappDisplay: "+91 82482 57296",
+  whatsappRaw: "918248257296",
+  whatsappUrl: "https://wa.me/918248257296",
+} as const;
+
+/**
+ * Returns the official WhatsApp Business URL with an optional prefilled enquiry message.
+ */
+export function getOfficialWhatsAppUrl(customMessage?: string): string {
+  const base = hospitalContact.whatsappUrl;
+  if (customMessage && customMessage.trim()) {
+    return `${base}?text=${encodeURIComponent(customMessage.trim())}`;
+  }
+  return base;
+}
+
+/**
+ * Normalizes and validates a WhatsApp raw number, ensuring legacy or telephone-only numbers
+ * (e.g., 98765 or 63805) are replaced with the official WhatsApp Business number.
+ */
+export function sanitizeWhatsAppRaw(raw?: string): string {
+  if (!raw || raw.includes("98765") || raw.includes("63805")) {
+    return hospitalContact.whatsappRaw;
+  }
+  const digits = raw.replace(/\D/g, "");
+  return digits.length >= 10 ? digits : hospitalContact.whatsappRaw;
+}
 

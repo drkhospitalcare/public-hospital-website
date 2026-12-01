@@ -34,7 +34,7 @@ import {
   DEFAULT_LOCATION_MAPS,
   DEFAULT_LEGAL_IDENTITY,
 } from "@/lib/cms-defaults";
-import { HOSPITAL_INFO } from "@/lib/hospital-info";
+import { HOSPITAL_INFO, hospitalContact, sanitizeWhatsAppRaw } from "@/lib/hospital-info";
 import { formatOperatingHours } from "@/lib/working-hours";
 
 export default function ContactClient() {
@@ -85,11 +85,15 @@ export default function ContactClient() {
 
   const hoursSummary = formatOperatingHours(contact.operatingHours);
 
-  const whatsappUrl = `https://wa.me/${
-    contact.whatsapp.raw && !contact.whatsapp.raw.includes("98765")
-      ? contact.whatsapp.raw
-      : "916380517153"
-  }?text=${encodeURIComponent(
+  const whatsappRaw = sanitizeWhatsAppRaw(contact.whatsapp.raw);
+  const whatsappDisplayNumber =
+    contact.whatsapp.number &&
+    !contact.whatsapp.number.includes("98765") &&
+    !contact.whatsapp.number.includes("63805")
+      ? contact.whatsapp.number
+      : hospitalContact.whatsappDisplay;
+
+  const whatsappUrl = `https://wa.me/${whatsappRaw}?text=${encodeURIComponent(
     contact.whatsapp.defaultMessage || "Hello DRK Hospitals"
   )}`;
 
@@ -203,7 +207,7 @@ export default function ContactClient() {
                   Fastest way to get clinical guidance, department information, and timing updates.
                 </p>
                 <p className="mt-1 font-bold text-xs text-[#071B68]">
-                  {contact.whatsapp.number}
+                  {whatsappDisplayNumber}
                 </p>
               </div>
               <div className="mt-4 pt-3 border-t border-[#DCE8F0]/80">
@@ -454,7 +458,7 @@ export default function ContactClient() {
                           WhatsApp Helpdesk
                         </span>
                         <span className="text-xs font-bold text-[#071B68]">
-                          {contact.whatsapp.number}
+                          {whatsappDisplayNumber}
                         </span>
                       </div>
                     </div>

@@ -22,11 +22,35 @@ test.describe("SUITE 7 – Contact and Location Tests", () => {
     expect(href).toMatch(/^tel:\+?[0-9]+/);
   });
 
-  test("CONTACT-003: WhatsApp links work", async ({ page }) => {
-    const waLink = page.locator('a[href*="wa.me"]').first();
-    await expect(waLink).toBeVisible();
-    const href = await waLink.getAttribute("href");
-    expect(href).toContain("wa.me");
+  test("CONTACT-003: All WhatsApp links use official +91 8248257296 and telephone links preserve +91 6380517153", async ({ page }) => {
+    const waLinks = await page.locator('a[href*="wa.me"]').all();
+    expect(waLinks.length).toBeGreaterThan(0);
+    for (const waLink of waLinks) {
+      const href = await waLink.getAttribute("href");
+      expect(href).toContain("https://wa.me/918248257296");
+      expect(href).not.toContain("6380517153");
+      expect(href).not.toContain("9876543210");
+    }
+
+    // Verify Call Hospital links still use 6380517153
+    const telLinks = await page.locator('a[href^="tel:"]').all();
+    expect(telLinks.length).toBeGreaterThan(0);
+    for (const telLink of telLinks) {
+      const href = await telLink.getAttribute("href");
+      expect(href).toContain("6380517153");
+    }
+
+    // Check mobile navigation menu WhatsApp Enquiry button
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.locator('button[aria-label="Open menu"]').click();
+    const mobileWa = page.locator('#mobile-navigation-menu a[href*="wa.me"]');
+    await expect(mobileWa).toBeVisible();
+    const mobileWaHref = await mobileWa.getAttribute("href");
+    expect(mobileWaHref).toContain("https://wa.me/918248257296");
+    const mobileTel = page.locator('#mobile-navigation-menu a[href^="tel:"]');
+    await expect(mobileTel).toBeVisible();
+    const mobileTelHref = await mobileTel.getAttribute("href");
+    expect(mobileTelHref).toContain("6380517153");
   });
 
   test("CONTACT-004: Email links work", async ({ page }) => {

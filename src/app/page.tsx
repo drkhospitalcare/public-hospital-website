@@ -34,6 +34,7 @@ import ApproachStep from "@/components/ApproachStep";
 import SafeImage from "@/components/SafeImage";
 import { useCMSSection } from "@/lib/useCMS";
 import { formatOperatingHours } from "@/lib/working-hours";
+import { sanitizeWhatsAppRaw } from "@/lib/hospital-info";
 import * as defaults from "@/lib/cms-defaults";
 import {
   HomepageHeroContent,
@@ -772,7 +773,7 @@ export default function HomePage() {
                 <div className="flex flex-wrap items-center gap-3 shrink-0">
                   {contact.whatsapp.isEnabled && (
                     <a
-                      href={`https://wa.me/${contact.whatsapp.raw}?text=${encodeURIComponent(
+                      href={`https://wa.me/${sanitizeWhatsAppRaw(contact.whatsapp.raw)}?text=${encodeURIComponent(
                         contact.whatsapp.defaultMessage
                       )}`}
                       target="_blank"

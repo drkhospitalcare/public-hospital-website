@@ -7,6 +7,7 @@ import { useCMSSection } from "@/lib/useCMS";
 import { ContactInfoContent, PhoneContactItem } from "@/types/cms";
 import { DEFAULT_CONTACT_INFO } from "@/lib/cms-defaults";
 import { formatOperatingHours } from "@/lib/working-hours";
+import { sanitizeWhatsAppRaw } from "@/lib/hospital-info";
 
 interface ContactCTAProps {
   title?: string;
@@ -45,11 +46,9 @@ export default function ContactCTA({
       closeTime: "08:00 PM",
     };
 
-  const whatsappUrl = `https://wa.me/${
-    contact.whatsapp.raw && !contact.whatsapp.raw.includes("98765")
-      ? contact.whatsapp.raw
-      : "916380517153"
-  }?text=${encodeURIComponent(
+  const whatsappUrl = `https://wa.me/${sanitizeWhatsAppRaw(
+    contact.whatsapp.raw
+  )}?text=${encodeURIComponent(
     contact.whatsapp.defaultMessage || "Hello DRK Hospitals"
   )}`;
 

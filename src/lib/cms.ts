@@ -152,9 +152,16 @@ export function sanitizePublishedContent<T>(sectionKey: string, rawContent: T): 
       }
     }
 
-    if (parsed.whatsapp && (parsed.whatsapp.number?.includes("98765") || parsed.whatsapp.raw?.includes("98765"))) {
-      parsed.whatsapp.number = "+91 63805 17153";
-      parsed.whatsapp.raw = "916380517153";
+    if (
+      parsed.whatsapp &&
+      (!parsed.whatsapp.raw ||
+        parsed.whatsapp.raw.includes("98765") ||
+        parsed.whatsapp.raw.includes("63805") ||
+        parsed.whatsapp.number?.includes("98765") ||
+        parsed.whatsapp.number?.includes("63805"))
+    ) {
+      parsed.whatsapp.number = "+91 82482 57296";
+      parsed.whatsapp.raw = "918248257296";
     }
   }
 
@@ -206,9 +213,15 @@ export function sanitizePublishedContent<T>(sectionKey: string, rawContent: T): 
       parsed.contact.secondaryPhone = "";
       parsed.contact.secondaryPhoneRaw = "";
     }
-    if (parsed.contact.whatsappNumber?.includes("98765") || parsed.contact.whatsappRaw?.includes("98765")) {
-      parsed.contact.whatsappNumber = "+91 63805 17153";
-      parsed.contact.whatsappRaw = "916380517153";
+    if (
+      !parsed.contact.whatsappRaw ||
+      parsed.contact.whatsappNumber?.includes("98765") ||
+      parsed.contact.whatsappRaw?.includes("98765") ||
+      parsed.contact.whatsappNumber?.includes("63805") ||
+      parsed.contact.whatsappRaw?.includes("63805")
+    ) {
+      parsed.contact.whatsappNumber = "+91 82482 57296";
+      parsed.contact.whatsappRaw = "918248257296";
     }
     if (Array.isArray(parsed.contact.buttons)) {
       parsed.contact.buttons = parsed.contact.buttons.filter(
